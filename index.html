@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://127.0.0.1:5500/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Premium</title>
+
+<link href="./Student Registration Premium_files/css2" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    width:450px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    font-size:14px;
+    font-weight:600;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+    border-color:#764ba2;
+    box-shadow:0 0 5px rgba(118,75,162,0.5);
+}
+
+.gender{
+    margin-bottom:20px;
+}
+
+.gender label{
+    margin-right:15px;
+}
+
+.photo-upload{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.photo-upload img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #764ba2;
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(90deg,#ff512f,#dd2476);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.success-page{
+    display:none;
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    width:450px;
+}
+
+.success-page img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    border:4px solid #764ba2;
+}
+
+.success-page h3{
+    color:green;
+    margin-bottom:20px;
+}
+
+.details{
+    text-align:left;
+    margin-bottom:20px;
+}
+
+.details p{
+    margin-bottom:8px;
+    font-size:15px;
+}
+
+.btn-group button{
+    width:48%;
+    margin:5px 1%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="formContainer">
+
+<h2>Student Registration</h2>
+
+<form id="form">
+
+<div class="photo-upload">
+    <img src="./Student Registration Premium_files/149071.png" id="preview">
+    <input type="file" accept="image/*" onchange="previewImage(event)" required="">
+</div>
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name" required="" fdprocessedid="tup1z">
+</div>
+
+<div class="input-group">
+<label>Roll Number</label>
+<input type="text" id="roll" required="" fdprocessedid="jukgrv">
+</div>
+
+<div class="input-group">
+<label>Department</label>
+<select id="dept" required="" fdprocessedid="46r03q">
+<option value="">Select Department</option>
+<option>CSE</option>
+<option>IT</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>MECH</option>
+<option>CIVIL</option>
+<option>BCA</option>
+<option>MCA</option>
+<option>BBA</option>
+<option>MBA</option>
+</select>
+</div>
+
+<div class="gender">
+<label><input type="radio" name="gender" value="Male" required=""> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Other"> Other</label>
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="tel" id="phone" pattern="[0-9]{10}" required="" fdprocessedid="qfpwq">
+</div>
+
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" id="email" required="" fdprocessedid="km5718">
+</div>
+
+<button type="submit" fdprocessedid="ya5u9o">Register Now</button>
+
+</form>
+</div>
+
+<div class="success-page" id="successPage">
+<h3>🎉 Registration Successful!</h3>
+<img id="successPhoto">
+<div class="details" id="studentDetails"></div>
+
+<div class="btn-group">
+<button onclick="editData()">Edit</button>
+<button onclick="registerNew()">Register New</button>
+</div>
+</div>
+
+<script>
+const form = document.getElementById("form");
+const formContainer = document.getElementById("formContainer");
+const successPage = document.getElementById("successPage");
+let imageData = "";
+
+function previewImage(event){
+    const reader = new FileReader();
+    reader.onload = function(){
+        document.getElementById("preview").src = reader.result;
+        imageData = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const student = {
+        name: name.value,
+        roll: roll.value,
+        dept: dept.value,
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        phone: phone.value,
+        email: email.value,
+        photo: imageData
+    };
+
+    localStorage.setItem("studentData", JSON.stringify(student));
+
+    showSuccess(student);
+});
+
+function showSuccess(student){
+    formContainer.style.display="none";
+    successPage.style.display="block";
+
+    document.getElementById("successPhoto").src = student.photo;
+
+    document.getElementById("studentDetails").innerHTML = `
+        <p><strong>Name:</strong> ${student.name}</p>
+        <p><strong>Roll Number:</strong> ${student.roll}</p>
+        <p><strong>Department:</strong> ${student.dept}</p>
+        <p><strong>Gender:</strong> ${student.gender}</p>
+        <p><strong>Phone:</strong> ${student.phone}</p>
+        <p><strong>Email:</strong> ${student.email}</p>
+    `;
+}
+
+function editData(){
+    successPage.style.display="none";
+    formContainer.style.display="block";
+}
+
+function registerNew(){
+    localStorage.removeItem("studentData");
+    location.reload();
+}
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
